@@ -1,0 +1,91 @@
+/* ================================
+   Task Form Layout
+   ================================ */
+
+.task-form {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #3a4b6f, #f0f1f4);
+}
+
+/* ================================
+   Container
+   ================================ */
+
+.task-form-container {
+  display: flex;
+  justify-content: center;
+  padding: 24px;
+  box-sizing: border-box;
+}
+
+/* ================================
+   Card
+   ================================ */
+
+.task-form-card {
+  width: 100%;
+  max-width: 900px;
+  padding: 24px;
+  border-radius: 16px;
+  box-sizing: border-box;
+}
+
+/* ================================
+   Header
+   ================================ */
+
+.form-header {
+  margin-bottom: 20px;
+
+  h2 {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 600;
+  }
+
+  .subtitle {
+    font-size: 13px;
+    color: #666666;
+  }
+}
+
+/* ================================
+   Form Elements
+   ================================ */
+
+.full-width {
+  width: 100%;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+/* ================================
+   Actions
+   ================================ */
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+/* ================================
+   Responsive
+   ================================ */
+
+@media (max-width: 768px) {
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .form-actions {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+}

@@ -1,0 +1,145 @@
+<div class="task-form">
+  <div class="task-form-container">
+    <mat-card class="task-form-card">
+
+      <!-- Header -->
+      <header class="form-header">
+        <h2>{{ taskId ? 'Edit Task' : 'Create Task' }}</h2>
+        <span class="subtitle">Fill in the task details</span>
+      </header>
+
+      <!-- Task Form -->
+      <form
+        [formGroup]="form"
+        (ngSubmit)="save()"
+        novalidate
+        aria-label="Task form"
+      >
+        <!-- Title -->
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Title</mat-label>
+
+          <input
+            matInput
+            formControlName="title"
+            required
+            aria-required="true"
+          />
+
+          @if (form.controls.title.touched && form.controls.title.invalid) {
+            <mat-error>Title is required</mat-error>
+          }
+        </mat-form-field>
+
+        <!-- Description -->
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Description</mat-label>
+
+          <textarea
+            matInput
+            rows="3"
+            formControlName="description"
+          ></textarea>
+        </mat-form-field>
+
+        <!-- Row: Date / Status / Priority -->
+        <div class="form-row">
+          <!-- Due Date -->
+          <mat-form-field appearance="outline">
+            <mat-label>Due Date</mat-label>
+
+            <input
+              matInput
+              [matDatepicker]="picker"
+              formControlName="dueDate"
+              aria-required="true"
+            />
+
+            <mat-datepicker-toggle
+              matSuffix
+              [for]="picker"
+            ></mat-datepicker-toggle>
+
+            <mat-datepicker #picker></mat-datepicker>
+
+            @if (form.controls.dueDate.touched && form.controls.dueDate.invalid) {
+              <mat-error>Due date is required</mat-error>
+            }
+          </mat-form-field>
+
+          <!-- Status -->
+          <mat-form-field appearance="outline">
+            <mat-label>Status</mat-label>
+
+            <mat-select
+              formControlName="statusId"
+              aria-required="true"
+            >
+              <mat-option [value]="1">Open</mat-option>
+              <mat-option [value]="2">In Progress</mat-option>
+              <mat-option [value]="3">Completed</mat-option>
+            </mat-select>
+
+            @if (form.controls.statusId.touched && form.controls.statusId.invalid) {
+              <mat-error>Status is required</mat-error>
+            }
+          </mat-form-field>
+
+          <!-- Priority -->
+          <mat-form-field appearance="outline">
+            <mat-label>Priority</mat-label>
+
+            <mat-select
+              formControlName="priorityId"
+              aria-required="true"
+            >
+              <mat-option [value]="1">Low</mat-option>
+              <mat-option [value]="2">Medium</mat-option>
+              <mat-option [value]="3">High</mat-option>
+            </mat-select>
+
+            @if (form.controls.priorityId.touched && form.controls.priorityId.invalid) {
+              <mat-error>Priority is required</mat-error>
+            }
+          </mat-form-field>
+        </div>
+
+        <!-- Assign -->
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Assign To</mat-label>
+
+          <mat-select formControlName="assignedUserId">
+            <mat-option [value]="null">Unassigned</mat-option>
+
+            @for (user of users; track user.id) {
+              <mat-option [value]="user.id">
+                {{ user.email }}
+              </mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+
+        <!-- Actions -->
+        <div class="form-actions">
+          <button
+            mat-button
+            type="button"
+            (click)="goBack()"
+          >
+            Cancel
+          </button>
+
+          <button
+            mat-raised-button
+            color="primary"
+            type="submit"
+            [disabled]="form.invalid"
+          >
+            {{ taskId ? 'Update' : 'Save' }}
+          </button>
+        </div>
+      </form>
+
+    </mat-card>
+  </div>
+</div>
