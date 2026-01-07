@@ -1,0 +1,31 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vs/
+.vscode/
+.idea/
+
+# Logs
+*.log
+
+# Env files
+.env
+.env.*
+
+# Node & Angular
+node_modules/
+
+# .NET
+bin/
+obj/
+
+# Build outputs
+dist/
+coverage/
+
+# Secrets
+secrets.json
+appsettings.*.json
+!appsettings.Development.json

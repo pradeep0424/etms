@@ -1,0 +1,21 @@
+## .NET
+bin/
+obj/
+*.user
+*.suo
+*.cache
+*.log
+
+## Rider / VS
+.vs/
+.idea/
+
+## Publish
+publish/
+
+## EF
+Migrations/*.csproj
+
+## Secrets
+secrets.json
+appsettings.Production.json
